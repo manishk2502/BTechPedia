@@ -1,0 +1,222 @@
+/* Enhanced Note Card CSS - Grey & Pink Theme */
+:root {
+  /* Color Palette */
+  --grey-dark: #37474f;
+  --grey-medium: #546e7a;
+  --grey-light: #cfd8dc;
+  --grey-ultralight: #eceff1;
+  --pink-primary: #e91e63;
+  --pink-dark: #c2185b;
+  --pink-light: #f8bbd0;
+  --white: #ffffff;
+  --black: #212121;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.16);
+  --shadow-lg: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Card Container */
+.note-card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border-left: 4px solid var(--pink-primary);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.note-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Card Content Structure */
+.note-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+}
+
+/* Header Section */
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.department-badge {
+  background: var(--grey-dark);
+  color: var(--white);
+  padding: 0.35rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-sm);
+}
+
+.upload-date {
+  color: var(--grey-medium);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Main Content */
+.note-subject {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--black);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.note-topic {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--pink-dark);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.note-topic::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--pink-primary);
+  border-radius: 50%;
+}
+
+.note-description {
+  color: var(--grey-medium);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0.5rem 0;
+  flex-grow: 1;
+}
+
+/* Footer Section */
+.note-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  margin-top: auto;
+  border-top: 1px solid var(--grey-ultralight);
+}
+
+.author-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.note-author {
+  font-size: 0.8rem;
+  color: var(--grey-medium);
+  font-weight: 500;
+}
+
+.note-author::before {
+  content: "👤";
+  margin-right: 0.3rem;
+}
+
+.file-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.file-size {
+  background: rgba(233, 30, 99, 0.1);
+  color: var(--pink-dark);
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Action Buttons */
+.note-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.download-btn {
+  background: var(--pink-primary);
+  color: var(--white);
+  border: none;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.download-btn:hover {
+  background: var(--pink-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.download-btn::before {
+  content: "↓";
+  font-size: 0.9rem;
+}
+
+.delete-btn {
+  background: var(--grey-light);
+  color: var(--grey-dark);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: var(--grey-medium);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .note-content {
+    padding: 1.25rem;
+  }
+  
+  .note-subject {
+    font-size: 1.1rem;
+  }
+  
+  .note-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  
+  .note-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
